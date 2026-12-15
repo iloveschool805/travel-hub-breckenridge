@@ -842,7 +842,7 @@ removed-measurements-->
 <template id="tpl-travel"><div class="tablewrap"><table>
   <tr><th>Leg</th><th>How</th><th>Distance and time</th><th>Source</th></tr>
   <tr><td>Campus → SBA</td><td>2 rideshares, an adult in each (Standard: no student in a rideshare without an adult)</td><td>About 11 mi, 15 min</td><td><a href="https://www.uber.com/airports/sba">Uber SBA</a></td></tr>
-  <tr><td>SBA → DEN</td><td>United nonstop UA 1790, 12:48 PT (United also has a 5:00 a.m. nonstop)</td><td>914 mi, about 2 h 28 min</td><td><a href="https://www.kayak.com/flight-routes/Santa-Barbara-SBA/Denver-Intl-DEN">Kayak</a>, <a href="https://www.flightconnections.com/flights-from-sba-to-den">FlightConnections</a></td></tr>
+  <tr><td>SBA → DEN</td><td>United nonstop UA 1790, 13:00 PT (United also has a 5:00 a.m. nonstop)</td><td>914 mi, about 2 h 28 min</td><td><a href="https://www.kayak.com/flight-routes/Santa-Barbara-SBA/Denver-Intl-DEN">Kayak</a>, <a href="https://www.flightconnections.com/flights-from-sba-to-den">FlightConnections</a></td></tr>
   <tr><td>DEN → Breckenridge</td><td>15-passenger rental van (8 people, plenty of room for bags), I-70 West and CO 9, evening of Day 1</td><td>About 105 mi from the airport: about 2 h with no traffic, plan 2 h 20 min in winter</td><td>OSRM routing (106 mi, 2 h 26 min), <a href="https://www.distance-cities.com/distance-den-to-breckenridge-co">distance-cities</a></td></tr>
   <tr><td>Breckenridge → field sites</td><td>Van: Sallie Barber trailhead about 10 min, Gold Hill about 10 min</td><td>Under 10 mi a day</td><td>OSRM routing</td></tr>
   <tr><td>Around town</td><td>Walk, the free Breck Free Ride bus, or the free BreckConnect Gondola, always with a guide group</td><td>—</td><td><a href="https://gobreck.com/plan-your-visit/transportation-parking">GoBreck</a></td></tr>
@@ -852,7 +852,7 @@ removed-measurements-->
 <div class="grid2">
   <div class="card blue"><strong>Why United, and why these flights</strong><ul class="tight">
     <li>United flies SBA–DEN nonstop year-round. Southwest’s nonstop moved to a summer season (<a href="https://flysba.santabarbaraca.gov/news/southwest-shifts-seasonal-denver-service">SBA airport notice</a>).</li>
-    <li>The 12:48 departure means no 3 a.m. wake-up; the 19:15 return leaves 8 hours to get off the mountain if I-70 is slow or closed.</li>
+    <li>The 13:00 departure means no 3 a.m. wake-up; the 19:15 return leaves 8 hours to get off the mountain if I-70 is slow or closed.</li>
     <li>Air travel gate: any flight leg without two adults does not go. Kele and Whitney both fly with the students both ways.</li></ul></div>
   <div class="card rust"><strong>Winter driving on I-70</strong><ul class="tight">
     <li>Colorado’s <a href="https://www.codot.gov/travel/winter-driving/tractionlaw">Traction Law</a> covers I-70 from Morrison to Dotsero, Sept 1 – May 31: tires need 3/16" tread and an all-weather, M+S or mountain-snowflake rating, or the van carries chains or an approved device.</li>
@@ -1461,8 +1461,8 @@ const DAYS = [
     ['10:20','Kick-off: the research question, guide groups and buddy pairs.','Kele, Whitney'],
     ['10:30','Rideshares to Santa Barbara Airport, an adult in every car (11 mi, about 15 min).','Kele, Whitney',1],
     ['10:50','Check-in, bag drop, security, gate.','Kele, Whitney',1],
-    ['12:48','Flight: United UA 1790, SBA → DEN nonstop, about 2 h 28 min in the air (listed 12:48 PT; confirm the time for Feb 4 when booking).','Kele, Whitney',1],
-    ['≈16:16','Land at Denver (Mountain Time). Kele collects the van; students wait together with Whitney.','Kele, Whitney',1],
+    ['13:00','United UA 1790, SBA → DEN nonstop (about 2 h 28 min). Or Southwest WN 447 at 14:20 (see Book).','Kele, Whitney',1],
+    ['≈16:30','Land at Denver (Mountain Time). Kele collects the van; students wait together with Whitney.','Kele, Whitney',1],
     ['17:30','Drive: Denver airport → Hotel Alpenrock on I-70 and CO 9, about 105 mi. About 2 h with no traffic; plan on 2 h 20 min in winter. (Maps shows less if it starts from downtown Denver, which is 25 mi closer.) Check I-70 before leaving.','Kele drives',1],
     ['≈19:50','Hotel Alpenrock, 550 Village Rd: check in (rooms assigned in advance) and chill time.','Kele, Whitney'],
     ['20:15','Dinner at Edwin, the restaurant inside Hotel Alpenrock (dinner until about 9pm, so no walk after the long drive). Call 970-547-5550 ahead for 8 and confirm it is open. Backup: Spencer’s at Beaver Run next door, 620 Village Rd (also until about 9pm).','Kele, Whitney'],
@@ -1643,7 +1643,7 @@ function renderStudies() {
 const KAYAK_FEB = 'February is Breckenridge’s high season on Kayak (+77% vs the yearly average)';
 const FLIGHTS = [
   { id:'wn', name:'Southwest nonstop', rt:318, detail:'Basic fares from $159 each way in Feb 2027 on Southwest’s SBA→DEN and DEN→SBA pages (no Feb 7 fare posted yet). WN 447 leaves SBA 14:20, lands 17:40.', note:'Southwest’s February 2027 schedule isn’t published yet; it ran SBA–DEN only in summer 2025.', src:'https://www.southwest.com/en/flights/flights-from-santa-barbara-to-denver', bags:true },
-  { id:'ua', name:'United nonstop', rt:332, detail:'Kayak shows a United nonstop round trip for Feb 2–6 at $332. UA 1790 leaves SBA 12:48, lands 16:16; return UA 2479 19:15 → 20:58.', note:'United groups of 10+ can request a quote at united.com/groups or 1-800-426-1122.', src:'https://www.kayak.com/flight-routes/Santa-Barbara-SBA/Denver-Intl-DEN', bags:true },
+  { id:'ua', name:'United nonstop', rt:332, detail:'Kayak shows a United nonstop round trip for Feb 2–6 at $332. UA 1790 leaves SBA 13:00, lands 16:30; return UA 2479 19:15 → 20:58.', note:'United groups of 10+ can request a quote at united.com/groups or 1-800-426-1122.', src:'https://www.kayak.com/flight-routes/Santa-Barbara-SBA/Denver-Intl-DEN', bags:true },
   { id:'hi', name:'Safe budget number', rt:486, detail:'The top of Kayak’s typical round-trip range ($303–$486) for this route.', note:'Use this until tickets are bought; fares change daily.', src:'https://www.kayak.com/flight-routes/Santa-Barbara-SBA/Denver-Intl-DEN', bags:true },
 ];
 // per = how many people share one unit (room/home); price = nightly price used; feb = price is already a February price
