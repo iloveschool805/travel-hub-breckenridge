@@ -110,7 +110,7 @@ ul.tight,ol.tight{margin:6px 0 12px;padding-left:22px}ul.tight li,ol.tight li{ma
 .chip[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
 
 /* Home */
-.hero{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,820px);gap:28px;align-items:start}
 .hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M-20 80C80 40 160 120 260 90S420 20 620 70'/%3E%3Cpath d='M-20 120C90 80 170 160 270 130S430 60 620 110'/%3E%3Cpath d='M-20 160C100 120 180 200 280 170S440 100 620 150'/%3E%3Cpath d='M-20 230C120 200 200 280 320 250S470 180 620 230'/%3E%3Cpath d='M-20 280C130 250 210 330 330 300S480 230 620 280'/%3E%3Cpath d='M-20 340C140 310 220 390 340 360S490 290 620 340'/%3E%3Cellipse cx='470' cy='300' rx='60' ry='28'/%3E%3Cellipse cx='470' cy='300' rx='32' ry='14'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
 .hero>*{position:relative}
 .kicker{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
@@ -390,18 +390,9 @@ tr.total td{background:#fff0e4}
           <p>Breckenridge sits in one of the hardest-hit beetle-kill areas in Colorado, and it is one of the state’s best ski mountains. Six students spend three nights here seeing beetle-killed, thinned and living forest up close and learning from local experts, with time to ski, explore and bring what they learn home.</p>
           <p><a class="btn" href="#research" style="background:var(--orange);border-color:var(--orange);color:#1d2420">Read the research</a> <a class="btn" href="#book" style="background:transparent;color:#fff;border-color:rgb(255 255 255/.35)">What it costs one person</a></p>
         </div>
-        <aside class="find" aria-labelledby="find-h">
-          <h3 id="find-h">Find and show</h3>
-          <ul class="check">
-            <li><span class="box done" aria-hidden="true">✓</span><span><strong>3 nights, at most one flight each way.</strong> One United nonstop each way, SBA ⇄ DEN. <small><a href="#" data-sheet="travel">Travel plan</a></small></span></li>
-            <li><span class="box done" aria-hidden="true">✓</span><span><strong>One forest with beetle kill, on a map.</strong> White River National Forest around Breckenridge: Sallie Barber and Gold Hill. <small><a href="#explore">Open the map</a></small></span></li>
-            <li><span class="box part" aria-hidden="true"></span><span><strong>A certified guide company for a snowshoe or ski day.</strong> Keystone Science School (ACA-accredited) for snowshoeing; quote and contract still needed. <small><a href="#" data-sheet="safety">Guide choice</a></small></span></li>
-          </ul>
-        </aside>
       </div>
       <div class="stats" id="home-stats"></div>
       <div class="planlist"><h2>The full trip plan</h2><p class="lede">Everything school leaders need to approve, including the safety plan, each in its own sheet.</p><div class="tiles" id="tiles"></div></div>
-      <div class="checks"><span><b>✓</b> Question chosen</span><span><b>✓</b> 3+ sources (<a href="#" data-sheet="sources">see all</a>)</span><span><b>✓</b> Itinerary drafted</span></div>
     </div></section>
 
     <section class="view" id="v-explore" aria-label="Map">
