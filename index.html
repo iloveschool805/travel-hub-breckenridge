@@ -909,12 +909,7 @@ const CATS = {
 };
 const CORE = { stay: '#1f2a35', er: '#c62828', field: '#0d6b2a', partner: '#2f6f9f', fire: '#6b625a', food: '#c4561c' };
 const TAGS = { thrill:'thrills', calm:'calm outdoor time', learn:'learning something new', social:'group fun', active:'staying active', snow:'snow', views:'big views', free:'free things', history:'history', art:'art', food:'food', water:'water', animals:'animals', motor:'engines', evening:'evenings out', chill:'down time' };
-const SLOTS = [
-  { id: 'd2e', day: 2, label: 'Fri after dinner',   time: '19:30–21:15' },
-  { id: 'd3e', day: 3, label: 'Sat after dinner',   time: '19:30–21:15' },
-  { id: 'd4m', day: 4, label: 'Sun morning',   time: '08:00–10:30' },
-  { id: 'd4s', day: 4, label: 'Sun drive stop', time: '12:00–14:00' },
-];
+const SLOTS = []; // every time on the schedule is now set
 const SRC = {
   gobreckHike: 'https://gobreck.com/seasons/winter-spring/winter-hiking-in-breckenridge/',
   heritage: 'https://www.breckhistory.org/tours/',
@@ -1429,7 +1424,7 @@ function renderHome() {
   const b = budget(), c = carbon(), n = Object.keys(S.trip).length;
   $('#home-stats').innerHTML = `
     <button class="stat" data-go="book"><span>What one ${S.book.who} costs</span><b>${money(personal().total)}</b><span>flights, stay, food, skiing</span></button>
-    <button class="stat" data-go="trip"><span>Activities you added</span><b>${n} of ${SLOTS.length}</b><span>open times to fill</span></button>
+    <button class="stat" data-go="trip"><span>Schedule</span><b>4 days</b><span>hour by hour, every meal named</span></button>
 `;
 }
 
@@ -1483,7 +1478,8 @@ const DAYS = [
     ['13:00','Afternoon skiing with guide groups.','Kele, Whitney',1],
     ['16:00','Lifts close: off the mountain, head count, back to the hotel. Chill time until dinner.','Kele, Whitney',1],
     ['18:00','Dinner at Downstairs at Eric’s, 111 S Main St (burgers, pizza and an arcade; about a 15-minute walk).','Kele, Whitney'],
-    'd2e',
+    ['19:30','Walk around town on Main Street with guide groups.','Kele, Whitney',1],
+    ['20:30','Back to the hotel: chill time.','Kele, Whitney'],
     ['21:30','Lights out: room check.','Night adult',1]]},
   { n:3, date:'Sat Feb 6', title:'Ski day 2 · dinner at Horseshoe Breck', items:[
     ['07:00','Wake-up.','Kele, Whitney'],
@@ -1493,24 +1489,28 @@ const DAYS = [
     ['13:00','Ski until the lifts close.','Kele, Whitney',1],
     ['16:00','Lifts close: off the mountain, head count, return rentals to Christy Sports Breck Village, back to the hotel. Chill time until dinner.','Kele, Whitney',1],
     ['18:00','Dinner at Horseshoe Breck, 113 S Main St (mountain Mexican food; about a 15-minute walk).','Kele, Whitney'],
-    'd3e',
+    ['19:30','Walk around town on Main Street with guide groups.','Kele, Whitney',1],
+    ['20:30','Back to the hotel: chill time.','Kele, Whitney'],
     ['21:30','Lights out: room check.','Night adult',1]]},
   { n:4, date:'Sun Feb 7', title:'Breckenridge → Denver → Santa Barbara', items:[
-    ['07:00','Wake-up and pack.','Kele, Whitney',1],
-    ['07:20','Breakfast at Cool River Coffee House & Bakery, 325 S Main St (opens 7am; about 9 min walk). Backup: La Française French Bakery, 411 S Main St (opens 8am).','Kele, Whitney'],
-    'd4m',
+    ['07:00','Wake-up.','Kele, Whitney',1],
+    ['07:30','Breakfast at Cool River Coffee House & Bakery, 325 S Main St (opens 7am; about 9 min walk). Backup: La Française French Bakery, 411 S Main St (opens 8am).','Kele, Whitney'],
+    ['08:30','Walk around town on Main Street with guide groups: last look around and souvenirs.','Kele, Whitney',1],
+    ['09:45','Back to the hotel: pack bags, check rooms for anything left behind, load the van.','Kele, Whitney',1],
     ['10:45','Check out of Hotel Alpenrock.','Kele, Whitney',1],
-    ['11:00','Drive toward Denver on I-70 (105 mi to DEN, about 2 h 21 min in clear conditions).','Kele drives',1],
-    'd4s',
-    ['≈15:00','Return the van at DEN, check in, security, gate. Finish the Fire Verdict slides.','Kele, Whitney',1],
+    ['11:00','Leave for Denver: CO 9 north, then Swan Mountain Road.','Kele drives',1],
+    ['11:15','One quick stop: Sapphire Point Overlook on Swan Mountain Road (about 15 min from the hotel, right on the way), looking over Dillon Reservoir and the Tenmile Range. 20 minutes at most. The path to the overlook is not cleared in winter and can be icy: if it is, look from the parking area and get back in the van.','Kele, Whitney',1],
+    ['11:35','Swan Mountain Road to US 6, then I-70 East at Silverthorne. No other stops. About 1 h 45 min to DEN in clear conditions; Sunday afternoon ski traffic toward Denver can add an hour or more, which is why we leave early. Check COtrip.org before leaving.','Kele drives',1],
+    ['≈13:30','Return the van at DEN and take the rental shuttle to the terminal. In heavy traffic this could be closer to 15:00, which still leaves over 4 hours before the flight.','Kele, Whitney',1],
+    ['≈14:15','Check bags, security, then lunch near the gate. Finish the Fire Verdict slides.','Kele, Whitney',1],
     ['19:15','United UA 2479, DEN → SBA (arrives 20:58 Pacific).','Kele, Whitney',1],
     ['21:15','Students signed out by name to parents at SBA baggage claim; meds returned.','Kele, Whitney']]},
 ];
 const DEFAULT = {};
 function renderTrip() {
   const b = budget(), c = carbon();
-  let h = `<h2>Your itinerary</h2><p class="lede">Skiing is set for all day Friday and Saturday, with travel and safety steps around it. Everything else is open until you decide what to do.</p>
-    <div class="tripsum"><span><strong>${money(b.per)}</strong> per student so far</span><span><strong>${(c.total/1000).toFixed(2)} t</strong> CO₂e</span><span><strong>${Object.keys(S.trip).length}/${SLOTS.length}</strong> open times filled</span></div>`;
+  let h = `<h2>Your itinerary</h2><p class="lede">Skiing is set for all day Friday and Saturday, with travel, meals and safety steps around it.</p>
+    <div class="tripsum"><span><strong>${money(b.per)}</strong> per student so far</span><span><strong>${(c.total/1000).toFixed(2)} t</strong> CO₂e</span></div>`;
   for (const d of DAYS) {
     h += `<div class="day"><div class="dayhead"><h3>Day ${d.n} · ${d.date}</h3><span>${d.title}</span></div><ol class="tl">`;
     for (const it of d.items) {
@@ -1682,6 +1682,7 @@ const FOODS = [
 ];
 S.book = Object.assign({ who:'student', flight:'ua', stay:'alp', golden:'tmi', feb:true, lift:'two', rental:'cso', helmet:true, lesson:false, food:'gsa' }, S.book || {});
 if (!S.v2) { S.trip = {}; S.book.stay = 'alp'; S.book.lift = 'two'; S.v2 = true; save(); }
+for (const k in S.trip) if (!SLOTS.some(s => s.id === k)) delete S.trip[k];
 const pick = (arr, id) => arr.find(x => x.id === id) || arr[0];
 function stayPP(st) { return st.price * (st.feb || !S.book.feb ? 1 : 1.77) * 3 / st.per; }
 function personal() {
